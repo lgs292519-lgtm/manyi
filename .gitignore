@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+cache/
+logs/
+config.json
+*.part
+.pytest_cache/
+demo/out/

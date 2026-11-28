@@ -1,0 +1,12 @@
+{
+  "port": 17863,
+  "lan": false,
+  "target_language": "zh",
+  "cache_limit_mb": 2048,
+  "llm": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3:8b",
+    "api_key": "",
+    "extra_body": {}
+  }
+}

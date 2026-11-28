@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>漫译</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><div class="mark">漫</div><div><h1>漫译 <span>日 → 中</span></h1><p>留在原页，读懂每个对白。</p></div></header>
+  <section class="connection"><span id="light" class="light"></span><div><strong id="connection-title">正在连接本机服务…</strong><div id="connection-detail">127.0.0.1:17863</div></div></section>
+  <section class="site"><div class="eyebrow">当前网站</div><div id="site-name">正在读取…</div><p id="site-state">启用后，靠近视口的漫画图片会自动排队翻译。</p>
+    <button id="enable" class="primary" disabled>启用此网站</button>
+    <div class="row"><button id="toggle" disabled>查看原图</button><button id="retry" disabled>重试失败</button></div>
+    <button id="grant" class="grant" hidden>授权图片来源</button>
+  </section>
+  <section class="fallback"><button id="capture" disabled>▣ 翻译当前视口</button><p>适用于画布、内嵌阅读器或无法下载的图片。<br>翻译期间保持不滚动，滚动后恢复网页。</p></section>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <details id="settings"><summary>本机服务与配对</summary><label for="backend">服务地址</label><select id="backend"><option value="http://127.0.0.1:17863">127.0.0.1:17863</option><option value="http://localhost:17863">localhost:17863</option></select><label for="token">配对口令</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="从本机 /setup 页面自动读取，或粘贴口令"><div class="row"><button id="save">保存并检查</button><button id="setup">打开配对页面</button></div><p>在本机设置页面点击扩展，即可自动配对。</p></details>
+  <footer>图片在本机处理 · 只在你启用的网站自动运行</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

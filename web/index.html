@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="manga-translator-token" content="__PAIRING_TOKEN__">
+<meta name="theme-color" content="#111318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<title>漫译 · 本地漫画翻译</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/assets/icon.svg" alt=""><b>漫译</b><small>Manyi</small></div>
+  <div id="health" class="status"><i></i><span>连接中…</span></div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <h1>日漫生肉，<em>直接读中文</em></h1>
+    <p>识别气泡里的日文 → 翻译 → 擦掉原文 → 排上中文。图片只在你自己的电脑上处理。</p>
+  </section>
+
+  <section id="drop" class="drop" tabindex="0">
+    <input id="file" type="file" accept="image/*" multiple hidden>
+    <div class="drop-inner">
+      <div class="drop-icon">＋</div>
+      <div class="drop-title"><span class="pc">拖入、粘贴（Ctrl+V）或</span>点击选择漫画图片</div>
+      <div class="drop-sub">可以一次选多张；手机可直接选相册里的截图</div>
+    </div>
+  </section>
+
+  <section id="pair" class="pair" hidden>
+    <img id="qr" alt="手机扫码">
+    <div>
+      <b>在手机上用</b>
+      <p id="pairText">手机和电脑连同一个 Wi-Fi，用相机扫码，自动配对。</p>
+      <code id="pairUrl"></code>
+    </div>
+  </section>
+  <section id="needKey" class="pair warn" hidden>
+    <div>
+      <b>这台设备还没配对</b>
+      <p>请在电脑上用 <code>--lan</code> 启动漫译，然后用手机扫描电脑页面上的二维码。</p>
+    </div>
+  </section>
+
+  <details class="terms" id="termsBox">
+    <summary>固定译名（人名、店名前后统一）</summary>
+    <textarea id="terms" rows="3" placeholder="一行一个，例如：&#10;タマ=小玉&#10;ミオ=美绪"></textarea>
+  </details>
+
+  <nav id="bar" class="bar" hidden>
+    <span id="count"></span>
+    <span class="grow"></span>
+    <button id="flipAll" title="全部切换原图/译文">原图 ⇄ 中文</button>
+    <button id="saveAll">全部保存</button>
+    <button id="clear">清空</button>
+  </nav>
+
+  <section id="pages" class="pages"></section>
+</main>
+
+<footer class="foot">
+  开源项目，仅供学习研究。请只翻译你有权使用的内容，不要传播他人作品的译图。
+  <a href="https://github.com/lgs292519-lgtm/manyi" id="repo" target="_blank" rel="noopener">源码</a>
+</footer>
+
+<template id="tpl">
+  <article class="page">
+    <div class="frame"><img class="img" alt=""><div class="badge"></div><div class="scan"></div></div>
+    <div class="meta">
+      <span class="name"></span><span class="grow"></span>
+      <button class="t-flip">原图</button><button class="t-text">对照</button><button class="t-save">保存</button><button class="t-retry" hidden>重试</button>
+    </div>
+    <ol class="lines" hidden></ol>
+  </article>
+</template>
+<script src="/assets/app.js"></script>
+</body>
+</html>
